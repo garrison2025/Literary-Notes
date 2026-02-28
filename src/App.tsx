@@ -1,6 +1,6 @@
 import React, { useState, useRef, useLayoutEffect } from 'react';
 import { toPng, toBlob } from 'html-to-image';
-import { Download, Copy, Sparkles, Type, AlignLeft, AlignCenter, AlignRight, Palette, Image as ImageIcon, Layout, Layers, Stamp, Quote } from 'lucide-react';
+import { Download, Copy, Sparkles, Type, AlignLeft, AlignCenter, AlignRight, Palette, Image as ImageIcon, Layout, Stamp, Quote, Loader2 } from 'lucide-react';
 
 const FONTS = [
   { name: '思源宋体', value: 'font-serif-sc', label: '优雅端庄' },
@@ -38,12 +38,6 @@ const RATIOS = [
   { id: '1/1', label: '1:1', desc: '正方形' }
 ];
 
-const TEXTURES = [
-  { id: 'none', label: '纯净无纹理' },
-  { id: 'paper', label: '复古纸张' },
-  { id: 'noise', label: '胶片噪点' }
-];
-
 export default function App() {
   const [content, setContent] = useState(INSPIRATIONS[0]);
   const [fontSize, setFontSize] = useState(24);
@@ -58,7 +52,6 @@ export default function App() {
   const [aspectRatio, setAspectRatio] = useState('9/16');
   const [bgBlur, setBgBlur] = useState(0);
   const [bgOverlay, setBgOverlay] = useState(20);
-  const [texture, setTexture] = useState('none');
   const [signature, setSignature] = useState('');
   const [date, setDate] = useState(() => {
     const d = new Date();
@@ -66,6 +59,10 @@ export default function App() {
   });
   const [watermark, setWatermark] = useState('');
   const [showQuotes, setShowQuotes] = useState(false);
+  
+  // Loading states
+  const [isExporting, setIsExporting] = useState(false);
+  const [isCopying, setIsCopying] = useState(false);
 
   const canvasRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -89,23 +86,30 @@ export default function App() {
   }, [content, fontSize, lineHeight, padding, fontFamily, textAlign, theme, bgImage, aspectRatio, showQuotes, signature, date, watermark]);
 
   const handleExport = async () => {
-    if (canvasRef.current) {
+    if (canvasRef.current && !isExporting && !isCopying) {
+      setIsExporting(true);
       try {
-        const dataUrl = await toPng(canvasRef.current, { cacheBust: true, pixelRatio: 3 });
+        // Reduced pixelRatio from 3 to 2 for better performance while maintaining retina quality
+        const dataUrl = await toPng(canvasRef.current, { cacheBust: true, pixelRatio: 2 });
         const link = document.createElement('a');
         link.download = `文艺便签-${Date.now()}.png`;
         link.href = dataUrl;
         link.click();
       } catch (err) {
         console.error('Failed to export image', err);
+        alert('保存失败，请稍后重试。');
+      } finally {
+        setIsExporting(false);
       }
     }
   };
 
   const handleCopy = async () => {
-    if (canvasRef.current) {
+    if (canvasRef.current && !isExporting && !isCopying) {
+      setIsCopying(true);
       try {
-        const blob = await toBlob(canvasRef.current, { cacheBust: true, pixelRatio: 3 });
+        // Reduced pixelRatio from 3 to 2 for better performance
+        const blob = await toBlob(canvasRef.current, { cacheBust: true, pixelRatio: 2 });
         if (blob) {
           await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
           alert('已成功复制到剪贴板！');
@@ -113,6 +117,8 @@ export default function App() {
       } catch (err) {
         console.error('Failed to copy image', err);
         alert('复制失败，请尝试直接保存图片。');
+      } finally {
+        setIsCopying(false);
       }
     }
   };
@@ -143,17 +149,19 @@ export default function App() {
           <div className="flex gap-2">
             <button 
               onClick={handleCopy}
-              className="flex items-center gap-2 bg-white text-[#5A5A40] border border-[#5A5A40] px-3 py-2 rounded-full hover:bg-[#5A5A40]/5 transition-colors shadow-sm text-sm tracking-widest"
+              disabled={isCopying || isExporting}
+              className="flex items-center gap-2 bg-white text-[#5A5A40] border border-[#5A5A40] px-3 py-2 rounded-full hover:bg-[#5A5A40]/5 transition-colors shadow-sm text-sm tracking-widest disabled:opacity-50 disabled:cursor-not-allowed"
               title="复制图片"
             >
-              <Copy size={16} />
+              {isCopying ? <Loader2 size={16} className="animate-spin" /> : <Copy size={16} />}
             </button>
             <button 
               onClick={handleExport}
-              className="flex items-center gap-2 bg-[#5A5A40] text-white px-4 py-2 rounded-full hover:bg-[#4a4a35] transition-colors shadow-sm text-sm tracking-widest"
+              disabled={isCopying || isExporting}
+              className="flex items-center gap-2 bg-[#5A5A40] text-white px-4 py-2 rounded-full hover:bg-[#4a4a35] transition-colors shadow-sm text-sm tracking-widest disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <Download size={16} />
-              保存
+              {isExporting ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
+              {isExporting ? '处理中...' : '保存'}
             </button>
           </div>
         </div>
@@ -334,27 +342,6 @@ export default function App() {
           )}
 
           <div className="flex flex-col gap-3">
-            <label className="text-sm text-[#8a8a80] tracking-widest flex items-center gap-2">
-              <Layers size={16} /> 纸张质感
-            </label>
-            <div className="flex gap-2">
-              {TEXTURES.map((tex) => (
-                <button
-                  key={tex.id}
-                  onClick={() => setTexture(tex.id)}
-                  className={`flex-1 py-2 px-1 text-xs text-center rounded-xl border transition-all ${
-                    texture === tex.id 
-                      ? 'border-[#5A5A40] bg-[#5A5A40]/5 text-[#5A5A40]' 
-                      : 'border-[#e5e5e0] hover:border-[#b5b5b0] text-[#8a8a80]'
-                  }`}
-                >
-                  {tex.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-3">
             <div className="flex justify-between items-center">
               <label className="text-sm text-[#8a8a80] tracking-widest">留白边距: {padding}px</label>
             </div>
@@ -461,20 +448,6 @@ export default function App() {
                 />
                 <div className="absolute inset-0" style={{ backgroundColor: `rgba(0,0,0,${bgOverlay / 100})` }} />
               </div>
-            )}
-
-            {/* Texture Layers */}
-            {texture === 'noise' && (
-              <div 
-                className="absolute inset-0 z-0 opacity-[0.15] mix-blend-overlay pointer-events-none" 
-                style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }} 
-              />
-            )}
-            {texture === 'paper' && (
-              <div 
-                className="absolute inset-0 z-0 opacity-[0.4] mix-blend-multiply pointer-events-none" 
-                style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' result='noise' /%3E%3CfeDiffuseLighting in='noise' lighting-color='%23fff' surfaceScale='2'%3E%3CfeDistantLight azimuth='45' elevation='60' /%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)'/%3E%3C/svg%3E")` }} 
-              />
             )}
             
             {/* Inner border for artistic feel */}
