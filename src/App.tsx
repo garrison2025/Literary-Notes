@@ -297,17 +297,6 @@ export default function App() {
                   {content || '写下你的灵感...'}
                 </div>
               </div>
-              
-              {/* Footer / Watermark */}
-              <div 
-                className="absolute bottom-0 left-0 w-full p-6 flex justify-between items-end opacity-40"
-                style={{ color: bgImage ? '#ffffff' : theme.text }}
-              >
-                <div className="text-xs tracking-widest uppercase font-playfair">
-                  Literary Notes
-                </div>
-                <div className="w-8 h-[1px] bg-current" />
-              </div>
             </div>
           </div>
         </div>
