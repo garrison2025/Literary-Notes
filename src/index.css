@@ -6,6 +6,11 @@
   --font-xing: "Zhi Mang Xing", cursive;
   --font-playfair: "Playfair Display", serif;
   --font-caveat: "Caveat", cursive;
+  --font-sans-sc: "Noto Sans SC", sans-serif;
+  --font-long-cang: "Long Cang", cursive;
+  --font-ma-shan-zheng: "Ma Shan Zheng", cursive;
+  --font-dancing: "Dancing Script", cursive;
+  --font-cormorant: "Cormorant Garamond", serif;
 }
 
 body {

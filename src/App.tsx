@@ -5,9 +5,14 @@ import { Download, Copy, Sparkles, Type, AlignLeft, AlignCenter, AlignRight, Pal
 const FONTS = [
   { name: '思源宋体', value: 'font-serif-sc', label: '优雅端庄' },
   { name: '站酷小薇', value: 'font-xiaowei', label: '文艺清新' },
+  { name: '思源黑体', value: 'font-sans-sc', label: '现代极简' },
+  { name: '龙藏毛笔', value: 'font-long-cang', label: '行云流水' },
+  { name: '麻山正体', value: 'font-ma-shan-zheng', label: '苍劲有力' },
   { name: '潇洒行书', value: 'font-xing', label: '狂放不羁' },
   { name: '经典英文', value: 'font-playfair', label: 'Nobody tells you' },
   { name: '手写英文', value: 'font-caveat', label: 'that some' },
+  { name: '优雅英文', value: 'font-cormorant', label: 'Editorial' },
+  { name: '灵动英文', value: 'font-dancing', label: 'Dancing' },
 ];
 
 const THEMES = [
