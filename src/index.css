@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-sc: "Noto Serif SC", serif;
+  --font-xiaowei: "ZCOOL XiaoWei", serif;
+  --font-xing: "Zhi Mang Xing", cursive;
+  --font-playfair: "Playfair Display", serif;
+  --font-caveat: "Caveat", cursive;
+}
+
+body {
+  background-color: #f5f5f0;
+  color: #2b2b2b;
+  font-family: "Noto Serif SC", serif;
+}
+
+/* Custom scrollbar for text area */
+textarea::-webkit-scrollbar {
+  width: 6px;
+}
+textarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+textarea::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
