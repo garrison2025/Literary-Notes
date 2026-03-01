@@ -40,6 +40,16 @@ const FONTS = [
   { name: '风波灵龙', value: 'font-fengbolinglong', label: '风波灵龙' },
   { name: '隽永', value: 'font-juanyong', label: '隽永' },
   { name: '刘炳森', value: 'font-liubingsen', label: '刘炳森' },
+  { name: '思源粗黑', value: 'font-bold-noto-sans font-black', label: '极粗无衬线' },
+  { name: '思源粗宋', value: 'font-bold-noto-serif font-black', label: '极粗衬线体' },
+  { name: '站酷快乐粗', value: 'font-bold-zcool-kuaile font-bold', label: '粗体活泼黑' },
+  { name: '站酷黄油粗', value: 'font-bold-zcool-huangyou font-bold', label: '粗体几何黑' },
+  { name: '现代特粗圆', value: 'font-bold-mplus-rounded font-black', label: '特粗圆体' },
+  { name: '日系特粗圆', value: 'font-bold-zen-maru font-black', label: '特粗日系圆' },
+  { name: '特粗明朝', value: 'font-bold-shippori font-extrabold', label: '特粗日系宋' },
+  { name: '雷鬼粗体', value: 'font-bold-reggae font-bold', label: '力量感粗黑' },
+  { name: '游星粗体', value: 'font-bold-yusei font-bold', label: '马克笔粗体' },
+  { name: '马善政粗楷', value: 'font-bold-mashan font-bold', label: '粗犷毛笔字' },
 ];
 
 const THEMES = [
