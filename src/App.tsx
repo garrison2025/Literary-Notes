@@ -15,6 +15,11 @@ const FONTS = [
   { name: '瘦金书体', value: 'font-shoujin', label: '铁画银钩' },
   { name: '魏碑刚劲', value: 'font-weibei', label: '刀刻石碑' },
   { name: '书法字体', value: 'font-shufa', label: '笔锋韵味' },
+  { name: '马善政体', value: 'font-mashan', label: '刚劲毛笔' },
+  { name: '钟齐志莽', value: 'font-zhimang', label: '狂草奔放' },
+  { name: '刘建毛草', value: 'font-liujian', label: '连绵草书' },
+  { name: '站酷黄油', value: 'font-huangyou', label: '复古无衬' },
+  { name: '站酷快乐', value: 'font-kuaile', label: '活泼可爱' },
 ];
 
 const THEMES = [
@@ -23,6 +28,15 @@ const THEMES = [
   { name: '宣纸', bg: '#F4F1E1', text: '#2B2B2B', border: '#E3DECD' },
   { name: '暗夜', bg: '#1A1A1A', text: '#E5E5E5', border: '#333333' },
   { name: '玫瑰', bg: '#F9F0F0', text: '#4A3B3B', border: '#E8DADA' },
+];
+
+const TEXTURES = [
+  { name: '纯色', value: 'none' },
+  { name: '水彩纸', value: 'url("https://www.transparenttextures.com/patterns/cream-paper.png")' },
+  { name: '粗糙皮纸', value: 'url("https://www.transparenttextures.com/patterns/stucco.png")' },
+  { name: '宣纸纹理', value: 'url("https://www.transparenttextures.com/patterns/rice-paper.png")' },
+  { name: '复古信纸', value: 'url("https://www.transparenttextures.com/patterns/lined-paper.png")' },
+  { name: '手账网格', value: 'url("https://www.transparenttextures.com/patterns/notebook.png")' },
 ];
 
 const INSPIRATIONS = [
@@ -40,27 +54,55 @@ const RATIOS = [
   { id: '1/1', label: '1:1', desc: '正方形' }
 ];
 
+function useLocalStorage<T>(key: string, initialValue: T | (() => T)) {
+  const [storedValue, setStoredValue] = useState<T>(() => {
+    try {
+      const item = window.localStorage.getItem(key);
+      if (item) {
+        return JSON.parse(item);
+      }
+      return initialValue instanceof Function ? initialValue() : initialValue;
+    } catch (error) {
+      console.error(error);
+      return initialValue instanceof Function ? initialValue() : initialValue;
+    }
+  });
+
+  const setValue = (value: T | ((val: T) => T)) => {
+    try {
+      const valueToStore = value instanceof Function ? value(storedValue) : value;
+      setStoredValue(valueToStore);
+      window.localStorage.setItem(key, JSON.stringify(valueToStore));
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  return [storedValue, setValue] as const;
+}
+
 export default function App() {
-  const [content, setContent] = useState(INSPIRATIONS[0]);
-  const [fontSize, setFontSize] = useState(24);
-  const [fontFamily, setFontFamily] = useState(FONTS[0].value);
-  const [theme, setTheme] = useState(THEMES[0]);
-  const [textAlign, setTextAlign] = useState<'left' | 'center' | 'right'>('left');
-  const [lineHeight, setLineHeight] = useState(1.8);
-  const [padding, setPadding] = useState(32);
-  const [bgImage, setBgImage] = useState<string | null>(null);
+  const [content, setContent] = useLocalStorage('wenyi_content', INSPIRATIONS[0]);
+  const [fontSize, setFontSize] = useLocalStorage('wenyi_fontSize', 24);
+  const [fontFamily, setFontFamily] = useLocalStorage('wenyi_fontFamily', FONTS[0].value);
+  const [theme, setTheme] = useLocalStorage('wenyi_theme', THEMES[0]);
+  const [textAlign, setTextAlign] = useLocalStorage<'left' | 'center' | 'right'>('wenyi_textAlign', 'left');
+  const [lineHeight, setLineHeight] = useLocalStorage('wenyi_lineHeight', 1.8);
+  const [padding, setPadding] = useLocalStorage('wenyi_padding', 32);
+  const [bgImage, setBgImage] = useLocalStorage<string | null>('wenyi_bgImage', null);
+  const [texture, setTexture] = useLocalStorage('wenyi_texture', TEXTURES[0].value);
   
   // New States
-  const [aspectRatio, setAspectRatio] = useState('9/16');
-  const [bgBlur, setBgBlur] = useState(0);
-  const [bgOverlay, setBgOverlay] = useState(20);
-  const [signature, setSignature] = useState('');
-  const [date, setDate] = useState(() => {
+  const [aspectRatio, setAspectRatio] = useLocalStorage('wenyi_aspectRatio', '9/16');
+  const [bgBlur, setBgBlur] = useLocalStorage('wenyi_bgBlur', 0);
+  const [bgOverlay, setBgOverlay] = useLocalStorage('wenyi_bgOverlay', 20);
+  const [signature, setSignature] = useLocalStorage('wenyi_signature', '');
+  const [date, setDate] = useLocalStorage('wenyi_date', () => {
     const d = new Date();
     return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
   });
-  const [watermark, setWatermark] = useState('');
-  const [showQuotes, setShowQuotes] = useState(false);
+  const [watermark, setWatermark] = useLocalStorage('wenyi_watermark', '');
+  const [showQuotes, setShowQuotes] = useLocalStorage('wenyi_showQuotes', false);
   
   // Loading states
   const [isExporting, setIsExporting] = useState(false);
@@ -334,6 +376,25 @@ export default function App() {
             </div>
           </div>
 
+          <div className="flex flex-col gap-3">
+            <label className="text-sm text-[#8a8a80] tracking-widest">纸张纹理</label>
+            <div className="grid grid-cols-3 gap-2">
+              {TEXTURES.map((t) => (
+                <button
+                  key={t.name}
+                  onClick={() => setTexture(t.value)}
+                  className={`p-2 rounded-xl border text-center transition-all text-sm ${
+                    texture === t.value 
+                      ? 'border-[#5A5A40] bg-[#5A5A40]/5 text-[#5A5A40]' 
+                      : 'border-[#e5e5e0] hover:border-[#b5b5b0] text-[#8a8a80]'
+                  }`}
+                >
+                  {t.name}
+                </button>
+              ))}
+            </div>
+          </div>
+
           {bgImage && (
             <div className="flex flex-col gap-4 p-4 bg-[#fcfcfc] rounded-2xl border border-[#e5e5e0]">
               <div className="flex flex-col gap-2">
@@ -458,6 +519,14 @@ export default function App() {
                 />
                 <div className="absolute inset-0" style={{ backgroundColor: `rgba(0,0,0,${bgOverlay / 100})` }} />
               </div>
+            )}
+
+            {/* Texture Layer */}
+            {!bgImage && texture !== 'none' && (
+              <div 
+                className="absolute inset-0 z-0 opacity-60 mix-blend-multiply"
+                style={{ backgroundImage: texture }}
+              />
             )}
             
             {/* Inner border for artistic feel */}

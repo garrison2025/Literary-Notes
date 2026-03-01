@@ -13,6 +13,11 @@
   --font-shoujin: "FZShouJinShu-S10S", "方正瘦金书", "FZShouJinShu-S10T", "HanYiThinGold", "汉仪瘦金书", serif;
   --font-weibei: "STWeibei", "Weibei SC", "华文魏碑", "FZWeiBei-S03", "方正魏碑", serif;
   --font-shufa: "Long Cang", "STXingkai", "Xingkai SC", "华文行楷", cursive;
+  --font-mashan: "Ma Shan Zheng", cursive;
+  --font-zhimang: "Zhi Mang Xing", cursive;
+  --font-liujian: "Liu Jian Mao Cao", cursive;
+  --font-kuaile: "ZCOOL KuaiLe", cursive;
+  --font-huangyou: "ZCOOL QingKe HuangYou", cursive;
 }
 
 body {
