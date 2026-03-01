@@ -11,6 +11,10 @@
   --font-ma-shan-zheng: "Ma Shan Zheng", cursive;
   --font-dancing: "Dancing Script", cursive;
   --font-cormorant: "Cormorant Garamond", serif;
+  --font-lxgw: "LXGW WenKai", sans-serif;
+  --font-fangsong: "FangSong", "STFangsong", "Biaukai", serif;
+  --font-kaiti: "KaiTi", "STKaiti", "Kaiti SC", serif;
+  --font-lisu: "LiSu", "STLiti", "Baoli SC", serif;
 }
 
 body {

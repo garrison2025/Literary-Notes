@@ -4,6 +4,10 @@ import { Download, Copy, Sparkles, Type, AlignLeft, AlignCenter, AlignRight, Pal
 
 const FONTS = [
   { name: '思源宋体', value: 'font-serif-sc', label: '优雅端庄' },
+  { name: '霞鹜文楷', value: 'font-lxgw', label: '温润如玉' },
+  { name: '经典仿宋', value: 'font-fangsong', label: '古籍刻本' },
+  { name: '古风隶书', value: 'font-lisu', label: '秦汉古印' },
+  { name: '传统楷体', value: 'font-kaiti', label: '清秀端庄' },
   { name: '站酷小薇', value: 'font-xiaowei', label: '文艺清新' },
   { name: '思源黑体', value: 'font-sans-sc', label: '现代极简' },
   { name: '龙藏毛笔', value: 'font-long-cang', label: '行云流水' },
