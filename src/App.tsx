@@ -62,11 +62,11 @@ const THEMES = [
 
 const TEXTURES = [
   { name: '纯色', value: 'none' },
-  { name: '水彩纸', value: 'url("https://www.transparenttextures.com/patterns/cream-paper.png")' },
-  { name: '粗糙皮纸', value: 'url("https://www.transparenttextures.com/patterns/stucco.png")' },
-  { name: '宣纸纹理', value: 'url("https://www.transparenttextures.com/patterns/rice-paper.png")' },
-  { name: '复古信纸', value: 'url("https://www.transparenttextures.com/patterns/lined-paper.png")' },
-  { name: '手账网格', value: 'url("https://www.transparenttextures.com/patterns/notebook.png")' },
+  { name: '水彩纸', value: 'url("https://api.allorigins.win/raw?url=https%3A%2F%2Fwww.transparenttextures.com%2Fpatterns%2Fcream-paper.png")' },
+  { name: '粗糙皮纸', value: 'url("https://api.allorigins.win/raw?url=https%3A%2F%2Fwww.transparenttextures.com%2Fpatterns%2Fstucco.png")' },
+  { name: '宣纸纹理', value: 'url("https://api.allorigins.win/raw?url=https%3A%2F%2Fwww.transparenttextures.com%2Fpatterns%2Frice-paper.png")' },
+  { name: '复古信纸', value: 'url("https://api.allorigins.win/raw?url=https%3A%2F%2Fwww.transparenttextures.com%2Fpatterns%2Flined-paper.png")' },
+  { name: '手账网格', value: 'url("https://api.allorigins.win/raw?url=https%3A%2F%2Fwww.transparenttextures.com%2Fpatterns%2Fnotebook.png")' },
 ];
 
 const INSPIRATIONS = [
@@ -133,6 +133,8 @@ export default function App() {
   });
   const [watermark, setWatermark] = useLocalStorage('wenyi_watermark', '');
   const [showQuotes, setShowQuotes] = useLocalStorage('wenyi_showQuotes', false);
+  const [textColor, setTextColor] = useLocalStorage('wenyi_textColor', '');
+  const [fontWeight, setFontWeight] = useLocalStorage('wenyi_fontWeight', 400);
   
   // Loading states
   const [isExporting, setIsExporting] = useState(false);
@@ -157,7 +159,7 @@ export default function App() {
       currentSize -= 0.5;
       textNode.style.fontSize = `${currentSize}px`;
     }
-  }, [content, fontSize, lineHeight, padding, fontFamily, textAlign, theme, bgImage, aspectRatio, showQuotes, signature, date, watermark]);
+  }, [content, fontSize, lineHeight, padding, fontFamily, textAlign, theme, bgImage, aspectRatio, showQuotes, signature, date, watermark, textColor, fontWeight]);
 
   const handleExport = async () => {
     if (canvasRef.current && !isExporting && !isCopying) {
@@ -165,10 +167,10 @@ export default function App() {
       try {
         await document.fonts.ready;
         // 预渲染一次，解决 html-to-image 首次渲染可能丢失外部字体的问题
-        await toPng(canvasRef.current, { pixelRatio: 1 });
+        await toPng(canvasRef.current, { pixelRatio: 1, useCORS: true });
         
         // 实际渲染
-        const dataUrl = await toPng(canvasRef.current, { pixelRatio: 2 });
+        const dataUrl = await toPng(canvasRef.current, { pixelRatio: 2, useCORS: true });
         const link = document.createElement('a');
         link.download = `文艺便签-${Date.now()}.png`;
         link.href = dataUrl;
@@ -188,10 +190,10 @@ export default function App() {
       try {
         await document.fonts.ready;
         // 预渲染一次
-        await toBlob(canvasRef.current, { pixelRatio: 1 });
+        await toBlob(canvasRef.current, { pixelRatio: 1, useCORS: true });
         
         // 实际渲染
-        const blob = await toBlob(canvasRef.current, { pixelRatio: 2 });
+        const blob = await toBlob(canvasRef.current, { pixelRatio: 2, useCORS: true });
         if (blob) {
           await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
           alert('已成功复制到剪贴板！');
@@ -324,6 +326,42 @@ export default function App() {
               onChange={(e) => setFontSize(Number(e.target.value))}
               className="w-full accent-[#5A5A40]"
             />
+          </div>
+
+          <div className="flex flex-col gap-3">
+            <div className="flex justify-between items-center">
+              <label className="text-sm text-[#8a8a80] tracking-widest">字体粗细: {fontWeight}</label>
+            </div>
+            <input 
+              type="range" 
+              min="100" max="900" step="100"
+              value={fontWeight} 
+              onChange={(e) => setFontWeight(Number(e.target.value))}
+              className="w-full accent-[#5A5A40]"
+            />
+          </div>
+
+          <div className="flex flex-col gap-3">
+            <div className="flex justify-between items-center">
+              <label className="text-sm text-[#8a8a80] tracking-widest">字体颜色</label>
+              {textColor && (
+                <button 
+                  onClick={() => setTextColor('')}
+                  className="text-xs text-[#5A5A40] hover:underline"
+                >
+                  恢复默认
+                </button>
+              )}
+            </div>
+            <div className="flex items-center gap-3">
+              <input 
+                type="color" 
+                value={textColor || (bgImage ? '#ffffff' : theme.text)} 
+                onChange={(e) => setTextColor(e.target.value)}
+                className="w-10 h-10 rounded cursor-pointer border-0 p-0"
+              />
+              <span className="text-sm text-[#8a8a80]">{textColor || '默认颜色'}</span>
+            </div>
           </div>
 
           <div className="flex flex-col gap-3">
@@ -554,7 +592,7 @@ export default function App() {
             {/* Texture Layer */}
             {!bgImage && texture !== 'none' && (
               <div 
-                className="absolute inset-0 z-0 opacity-60 mix-blend-multiply"
+                className="absolute inset-0 z-0 opacity-60"
                 style={{ backgroundImage: texture }}
               />
             )}
@@ -588,7 +626,8 @@ export default function App() {
                   style={{
                     fontSize: `${fontSize}px`,
                     lineHeight,
-                    color: bgImage ? '#ffffff' : theme.text,
+                    color: textColor || (bgImage ? '#ffffff' : theme.text),
+                    fontWeight,
                     textShadow: bgImage ? '0 2px 10px rgba(0,0,0,0.5)' : 'none',
                   }}
                 >
