@@ -2,19 +2,12 @@
 
 @theme {
   --font-serif-sc: "Noto Serif SC", serif;
+  --font-lxgw: "LXGW WenKai", "STKaiti", "KaiTi", serif;
+  --font-kaiti: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "BiauKai", serif;
+  --font-pen: "Hannotate SC", "HanziPen SC", "手札体-简", "翩翩体-简", "Microsoft YaHei", sans-serif;
   --font-xiaowei: "ZCOOL XiaoWei", serif;
-  --font-xing: "Zhi Mang Xing", cursive;
-  --font-playfair: "Playfair Display", serif;
-  --font-caveat: "Caveat", cursive;
-  --font-sans-sc: "Noto Sans SC", sans-serif;
-  --font-long-cang: "Long Cang", cursive;
-  --font-ma-shan-zheng: "Ma Shan Zheng", cursive;
-  --font-dancing: "Dancing Script", cursive;
-  --font-cormorant: "Cormorant Garamond", serif;
-  --font-lxgw: "LXGW WenKai", sans-serif;
-  --font-fangsong: "FangSong", "STFangsong", "Biaukai", serif;
-  --font-kaiti: "KaiTi", "STKaiti", "Kaiti SC", serif;
-  --font-lisu: "LiSu", "STLiti", "Baoli SC", serif;
+  --font-mashan: "Ma Shan Zheng", cursive;
+  --font-zhimang: "Zhi Mang Xing", cursive;
 }
 
 body {

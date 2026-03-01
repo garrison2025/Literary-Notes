@@ -3,20 +3,13 @@ import { toPng, toBlob } from 'html-to-image';
 import { Download, Copy, Sparkles, Type, AlignLeft, AlignCenter, AlignRight, Palette, Image as ImageIcon, Layout, Stamp, Quote, Loader2 } from 'lucide-react';
 
 const FONTS = [
-  { name: '思源宋体', value: 'font-serif-sc', label: '优雅端庄' },
-  { name: '霞鹜文楷', value: 'font-lxgw', label: '温润如玉' },
-  { name: '经典仿宋', value: 'font-fangsong', label: '古籍刻本' },
-  { name: '古风隶书', value: 'font-lisu', label: '秦汉古印' },
-  { name: '传统楷体', value: 'font-kaiti', label: '清秀端庄' },
-  { name: '站酷小薇', value: 'font-xiaowei', label: '文艺清新' },
-  { name: '思源黑体', value: 'font-sans-sc', label: '现代极简' },
-  { name: '龙藏毛笔', value: 'font-long-cang', label: '行云流水' },
-  { name: '麻山正体', value: 'font-ma-shan-zheng', label: '苍劲有力' },
-  { name: '潇洒行书', value: 'font-xing', label: '狂放不羁' },
-  { name: '经典英文', value: 'font-playfair', label: 'Nobody tells you' },
-  { name: '手写英文', value: 'font-caveat', label: 'that some' },
-  { name: '优雅英文', value: 'font-cormorant', label: 'Editorial' },
-  { name: '灵动英文', value: 'font-dancing', label: 'Dancing' },
+  { name: '思源宋体', value: 'font-serif-sc', label: '默认保留' },
+  { name: '优质钢笔字', value: 'font-lxgw', label: '霞鹜文楷' },
+  { name: '手写钢笔字', value: 'font-pen', label: '随性手札' },
+  { name: '正楷毛笔字', value: 'font-kaiti', label: '传统楷体' },
+  { name: '现代正楷毛笔', value: 'font-xiaowei', label: '站酷小薇' },
+  { name: '行书毛笔字', value: 'font-zhimang', label: '志莽行书' },
+  { name: '粗犷毛笔字', value: 'font-mashan', label: '麻山正体' },
 ];
 
 const THEMES = [
@@ -464,8 +457,7 @@ export default function App() {
             
             {/* Inner border for artistic feel */}
             <div 
-              className="w-full h-full border transition-colors duration-300 flex flex-col relative z-10"
-              style={{ borderColor: bgImage ? 'rgba(255,255,255,0.2)' : theme.border }}
+              className="w-full h-full transition-colors duration-300 flex flex-col relative z-10"
             >
               {/* Quotes Decoration */}
               {showQuotes && (
