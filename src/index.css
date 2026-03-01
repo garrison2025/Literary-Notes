@@ -1,23 +1,43 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif-sc: "Noto Serif SC", serif;
-  --font-lxgw: "LXGW WenKai", "STKaiti", "KaiTi", serif;
-  --font-xiaowei: "ZCOOL XiaoWei", serif;
-  --font-lisu: "LiSu", "STLiti", "隶书", serif;
-  --font-fangsong: "FangSong", "STFangsong", "仿宋", serif;
-  --font-kaiti: "KaiTi", "STKaiti", "楷体", serif;
-  --font-shuti: "FZShuTi", "方正舒体", "STXingkai", serif;
-  --font-yaoti: "FZYaoti", "方正姚体", "STZhongsong", serif;
-  --font-xingkai: "STXingkai", "Xingkai SC", "华文行楷", "FZXingKai-Z04", "方正行楷", cursive;
-  --font-shoujin: "FZShouJinShu-S10S", "方正瘦金书", "FZShouJinShu-S10T", "HanYiThinGold", "汉仪瘦金书", serif;
-  --font-weibei: "STWeibei", "Weibei SC", "华文魏碑", "FZWeiBei-S03", "方正魏碑", serif;
-  --font-shufa: "Long Cang", "STXingkai", "Xingkai SC", "华文行楷", cursive;
-  --font-mashan: "Ma Shan Zheng", cursive;
-  --font-zhimang: "Zhi Mang Xing", cursive;
-  --font-liujian: "Liu Jian Mao Cao", cursive;
-  --font-kuaile: "ZCOOL KuaiLe", cursive;
-  --font-huangyou: "ZCOOL QingKe HuangYou", cursive;
+  --font-editorial: "Playfair Display", "Shippori Mincho", "Noto Serif SC", serif;
+  --font-poetic: "Cormorant Garamond", "Hina Mincho", "Noto Serif SC", serif;
+  --font-pen: "Caveat", "Klee One", "Noto Sans SC", cursive;
+  --font-classic: "Yuji Syuku", "Noto Serif SC", serif;
+  --font-clean: "Noto Sans SC", sans-serif;
+  --font-lxgw: "LXGW WenKai", "Noto Serif SC", serif;
+  --font-yozai: "Yozai", "Yozai Font", "Noto Sans SC", cursive;
+  --font-smiley: "Smiley Sans", "SmileySans-Oblique", "Noto Sans SC", sans-serif;
+  --font-bright: "LXGW Bright", "Noto Sans SC", sans-serif;
+  --font-xiaowei: "ZCOOL XiaoWei", "Noto Serif SC", serif;
+  --font-longcang: "Long Cang", "Noto Serif SC", cursive;
+  --font-noto-serif: "Noto Serif SC", serif;
+  --font-kiwi: "Kiwi Maru", "Noto Serif SC", serif;
+  --font-zen-maru: "Zen Maru Gothic", "Noto Sans SC", sans-serif;
+  --font-mplus: "M PLUS Rounded 1c", "Noto Sans SC", sans-serif;
+  --font-guyinsong: "古印宋", "ZCOOL XiaoWei", "Noto Serif SC", serif;
+  --font-hinamincho: "Hina Mincho", "LXGW WenKai", "Noto Serif SC", serif;
+  --font-meiyujiancha: "梅雨煎茶", "LXGW WenKai", "Noto Serif SC", serif;
+  --font-houxiandai: "后现代体", "Smiley Sans", "Noto Sans SC", sans-serif;
+  --font-xinqingnian: "新青年体", "ZCOOL QingKe HuangYou", "Noto Sans SC", sans-serif;
+  --font-youran: "悠然体", "Yozai", "Noto Sans SC", sans-serif;
+  --font-cangqiong: "苍穹体", "LXGW Bright", "Noto Sans SC", sans-serif;
+  --font-jianghu: "江湖体", "Zhi Mang Xing", "Noto Serif SC", cursive;
+  --font-weibei: "魏碑", "Ma Shan Zheng", "Noto Serif SC", serif;
+  --font-jianzhenglhei: "简正隶黑", "ZCOOL KuaiLe", "Noto Sans SC", sans-serif;
+  --font-paibiansong: "牌匾宋", "Noto Serif SC", serif;
+  --font-feiyangxingshu: "飞扬行书", "Liu Jian Mao Cao", "Noto Serif SC", cursive;
+  --font-cuanbaozi: "爨宝子碑", "Ma Shan Zheng", "Noto Serif SC", serif;
+  --font-tangchao: "唐朝体", "ZCOOL XiaoWei", "Noto Serif SC", serif;
+  --font-jianyingyongmei: "剪映咏梅", "LXGW WenKai", "Noto Serif SC", serif;
+  --font-bangkai: "榜楷体", "Ma Shan Zheng", "Noto Serif SC", serif;
+  --font-yunmeishoushu: "云魅手书", "Yozai", "Noto Serif SC", cursive;
+  --font-qigongxingkai: "启功行楷", "Zhi Mang Xing", "Noto Serif SC", cursive;
+  --font-zhuoshu: "拙书", "Zhi Mang Xing", "Noto Serif SC", cursive;
+  --font-fengbolinglong: "风波灵龙", "Long Cang", "Noto Serif SC", cursive;
+  --font-juanyong: "隽永", "ZCOOL XiaoWei", "Noto Serif SC", serif;
+  --font-liubingsen: "刘炳森", "Zhi Mang Xing", "Noto Serif SC", cursive;
 }
 
 body {
