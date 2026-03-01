@@ -3,13 +3,18 @@ import { toPng, toBlob } from 'html-to-image';
 import { Download, Copy, Sparkles, Type, AlignLeft, AlignCenter, AlignRight, Palette, Image as ImageIcon, Layout, Stamp, Quote, Loader2 } from 'lucide-react';
 
 const FONTS = [
-  { name: '思源宋体', value: 'font-serif-sc', label: '默认保留' },
-  { name: '优质钢笔字', value: 'font-lxgw', label: '霞鹜文楷' },
-  { name: '手写钢笔字', value: 'font-pen', label: '随性手札' },
-  { name: '正楷毛笔字', value: 'font-kaiti', label: '传统楷体' },
-  { name: '现代正楷毛笔', value: 'font-xiaowei', label: '站酷小薇' },
-  { name: '行书毛笔字', value: 'font-zhimang', label: '志莽行书' },
-  { name: '粗犷毛笔字', value: 'font-mashan', label: '麻山正体' },
+  { name: '思源宋体', value: 'font-serif-sc', label: '优雅端庄' },
+  { name: '霞鹜文楷', value: 'font-lxgw', label: '温润如玉' },
+  { name: '站酷小薇', value: 'font-xiaowei', label: '文艺清新' },
+  { name: '清雅隶书', value: 'font-lisu', label: '古风秦汉' },
+  { name: '古籍仿宋', value: 'font-fangsong', label: '民国刻本' },
+  { name: '端庄楷体', value: 'font-kaiti', label: '传统正楷' },
+  { name: '舒体柔情', value: 'font-shuti', label: '圆润秀美' },
+  { name: '姚体挺拔', value: 'font-yaoti', label: '修长锐利' },
+  { name: '潇洒行楷', value: 'font-xingkai', label: '行云流水' },
+  { name: '瘦金书体', value: 'font-shoujin', label: '铁画银钩' },
+  { name: '魏碑刚劲', value: 'font-weibei', label: '刀刻石碑' },
+  { name: '书法字体', value: 'font-shufa', label: '笔锋韵味' },
 ];
 
 const THEMES = [

@@ -3,11 +3,16 @@
 @theme {
   --font-serif-sc: "Noto Serif SC", serif;
   --font-lxgw: "LXGW WenKai", "STKaiti", "KaiTi", serif;
-  --font-kaiti: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "BiauKai", serif;
-  --font-pen: "Hannotate SC", "HanziPen SC", "手札体-简", "翩翩体-简", "Microsoft YaHei", sans-serif;
   --font-xiaowei: "ZCOOL XiaoWei", serif;
-  --font-mashan: "Ma Shan Zheng", cursive;
-  --font-zhimang: "Zhi Mang Xing", cursive;
+  --font-lisu: "LiSu", "STLiti", "隶书", serif;
+  --font-fangsong: "FangSong", "STFangsong", "仿宋", serif;
+  --font-kaiti: "KaiTi", "STKaiti", "楷体", serif;
+  --font-shuti: "FZShuTi", "方正舒体", "STXingkai", serif;
+  --font-yaoti: "FZYaoti", "方正姚体", "STZhongsong", serif;
+  --font-xingkai: "STXingkai", "Xingkai SC", "华文行楷", "FZXingKai-Z04", "方正行楷", cursive;
+  --font-shoujin: "FZShouJinShu-S10S", "方正瘦金书", "FZShouJinShu-S10T", "HanYiThinGold", "汉仪瘦金书", serif;
+  --font-weibei: "STWeibei", "Weibei SC", "华文魏碑", "FZWeiBei-S03", "方正魏碑", serif;
+  --font-shufa: "Long Cang", "STXingkai", "Xingkai SC", "华文行楷", cursive;
 }
 
 body {
