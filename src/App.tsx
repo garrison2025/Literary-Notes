@@ -89,8 +89,12 @@ export default function App() {
     if (canvasRef.current && !isExporting && !isCopying) {
       setIsExporting(true);
       try {
-        // Reduced pixelRatio from 3 to 2 for better performance while maintaining retina quality
-        const dataUrl = await toPng(canvasRef.current, { cacheBust: true, pixelRatio: 2 });
+        await document.fonts.ready;
+        // 预渲染一次，解决 html-to-image 首次渲染可能丢失外部字体的问题
+        await toPng(canvasRef.current, { pixelRatio: 1 });
+        
+        // 实际渲染
+        const dataUrl = await toPng(canvasRef.current, { pixelRatio: 2 });
         const link = document.createElement('a');
         link.download = `文艺便签-${Date.now()}.png`;
         link.href = dataUrl;
@@ -108,8 +112,12 @@ export default function App() {
     if (canvasRef.current && !isExporting && !isCopying) {
       setIsCopying(true);
       try {
-        // Reduced pixelRatio from 3 to 2 for better performance
-        const blob = await toBlob(canvasRef.current, { cacheBust: true, pixelRatio: 2 });
+        await document.fonts.ready;
+        // 预渲染一次
+        await toBlob(canvasRef.current, { pixelRatio: 1 });
+        
+        // 实际渲染
+        const blob = await toBlob(canvasRef.current, { pixelRatio: 2 });
         if (blob) {
           await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
           alert('已成功复制到剪贴板！');
