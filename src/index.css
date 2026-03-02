@@ -38,16 +38,16 @@
   --font-fengbolinglong: "风波灵龙", "Long Cang", "Noto Serif SC", cursive;
   --font-juanyong: "隽永", "ZCOOL XiaoWei", "Noto Serif SC", serif;
   --font-liubingsen: "刘炳森", "Zhi Mang Xing", "Noto Serif SC", cursive;
-  --font-bold-noto-sans: "Noto Sans SC", sans-serif;
-  --font-bold-noto-serif: "Noto Serif SC", serif;
-  --font-bold-zcool-kuaile: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif;
-  --font-bold-zcool-huangyou: "ZCOOL QingKe HuangYou", "Noto Sans SC", sans-serif;
-  --font-bold-mplus-rounded: "M PLUS Rounded 1c", "Noto Sans SC", sans-serif;
-  --font-bold-zen-maru: "Zen Maru Gothic", "Noto Sans SC", sans-serif;
-  --font-bold-shippori: "Shippori Mincho", "Noto Serif SC", serif;
-  --font-bold-reggae: "Reggae One", "Noto Sans SC", sans-serif;
-  --font-bold-yusei: "Yusei Magic", "Noto Sans SC", sans-serif;
-  --font-bold-mashan: "Ma Shan Zheng", "Noto Serif SC", serif;
+  --font-zhimangxing: "Zhi Mang Xing", "Noto Serif SC", cursive;
+  --font-liujianmaocao: "Liu Jian Mao Cao", "Noto Serif SC", cursive;
+  --font-mashanzheng: "Ma Shan Zheng", "Noto Serif SC", serif;
+  --font-zcool-qingke: "ZCOOL QingKe HuangYou", "Noto Sans SC", sans-serif;
+  --font-zcool-kuaile: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif;
+  --font-yuji-boku: "Yuji Boku", "Noto Serif SC", serif;
+  --font-yuji-mai: "Yuji Mai", "Noto Serif SC", serif;
+  --font-yuji-syuku: "Yuji Syuku", "Noto Serif SC", serif;
+  --font-klee-one: "Klee One", "Noto Serif SC", cursive;
+  --font-shippori: "Shippori Mincho", "Noto Serif SC", serif;
 }
 
 body {

@@ -40,16 +40,16 @@ const FONTS = [
   { name: '风波灵龙', value: 'font-fengbolinglong', label: '风波灵龙' },
   { name: '隽永', value: 'font-juanyong', label: '隽永' },
   { name: '刘炳森', value: 'font-liubingsen', label: '刘炳森' },
-  { name: '思源粗黑', value: 'font-bold-noto-sans font-black', label: '极粗无衬线' },
-  { name: '思源粗宋', value: 'font-bold-noto-serif font-black', label: '极粗衬线体' },
-  { name: '站酷快乐粗', value: 'font-bold-zcool-kuaile font-bold', label: '粗体活泼黑' },
-  { name: '站酷黄油粗', value: 'font-bold-zcool-huangyou font-bold', label: '粗体几何黑' },
-  { name: '现代特粗圆', value: 'font-bold-mplus-rounded font-black', label: '特粗圆体' },
-  { name: '日系特粗圆', value: 'font-bold-zen-maru font-black', label: '特粗日系圆' },
-  { name: '特粗明朝', value: 'font-bold-shippori font-extrabold', label: '特粗日系宋' },
-  { name: '雷鬼粗体', value: 'font-bold-reggae font-bold', label: '力量感粗黑' },
-  { name: '游星粗体', value: 'font-bold-yusei font-bold', label: '马克笔粗体' },
-  { name: '马善政粗楷', value: 'font-bold-mashan font-bold', label: '粗犷毛笔字' },
+  { name: '志莽行书', value: 'font-zhimangxing', label: '潇洒行书' },
+  { name: '建毛草书', value: 'font-liujianmaocao', label: '狂放草书' },
+  { name: '马善政楷', value: 'font-mashanzheng', label: '端正毛笔' },
+  { name: '庆科黄油', value: 'font-zcool-qingke', label: '修长几何' },
+  { name: '站酷快乐', value: 'font-zcool-kuaile', label: '趣味活泼' },
+  { name: '游明朝体', value: 'font-yuji-boku', label: '日系明朝' },
+  { name: '游明朝舞', value: 'font-yuji-mai', label: '舞动明朝' },
+  { name: '游明朝宿', value: 'font-yuji-syuku', label: '古典明朝' },
+  { name: '克利手写', value: 'font-klee-one', label: '清新手写' },
+  { name: '日系宋体', value: 'font-shippori', label: '优雅宋体' },
 ];
 
 const THEMES = [
@@ -170,7 +170,7 @@ export default function App() {
         await toPng(canvasRef.current, { pixelRatio: 1, useCORS: true });
         
         // 实际渲染
-        const dataUrl = await toPng(canvasRef.current, { pixelRatio: 2, useCORS: true });
+        const dataUrl = await toPng(canvasRef.current, { pixelRatio: 3, useCORS: true });
         const link = document.createElement('a');
         link.download = `文艺便签-${Date.now()}.png`;
         link.href = dataUrl;
@@ -193,7 +193,7 @@ export default function App() {
         await toBlob(canvasRef.current, { pixelRatio: 1, useCORS: true });
         
         // 实际渲染
-        const blob = await toBlob(canvasRef.current, { pixelRatio: 2, useCORS: true });
+        const blob = await toBlob(canvasRef.current, { pixelRatio: 3, useCORS: true });
         if (blob) {
           await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
           alert('已成功复制到剪贴板！');
