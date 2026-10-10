@@ -1,0 +1,43 @@
+{
+  "brand": "陈慕读书",
+  "platform": "douyin",
+  "series": "3分钟读一本书",
+  "render": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "codec": "h264",
+    "audio": "aac",
+    "channels": 2
+  },
+  "voice": {
+    "model": "Qwen3-TTS-0.6B-Base",
+    "speed": 1,
+    "source": "authorized owner clone",
+    "upload_raw_to_git": false
+  },
+  "editing": {
+    "opening_hook_seconds": 5.5,
+    "actual_actor_animation": true,
+    "captions": "audio-timed; exact transcript; word-level forced-alignment pending",
+    "caption_mobile_safe_bottom_px": 250
+  },
+  "music": {
+    "type": "original additive synthesis only",
+    "lufs": -16,
+    "max_true_peak_dbfs": -1.5
+  },
+  "release_gates": [
+    "exact_subtitle_script_match",
+    "full_decode",
+    "no_black_video",
+    "freeze_detect",
+    "verify_music_rights",
+    "human_review",
+    "douyin_authorization"
+  ],
+  "publish": {
+    "status": "not_connected",
+    "require_explicit_approval": true
+  }
+}
