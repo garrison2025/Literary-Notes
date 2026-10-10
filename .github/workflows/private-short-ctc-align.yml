@@ -1,0 +1,44 @@
+name: Private Mandarin CTC Short Caption Alignment
+on:
+  push:
+    branches: [experiment/private-voice-clone-20261010]
+    paths: [.github/workflows/private-short-ctc-align.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore generated voice only from private workflow run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p voice
+          gh run download 38045412815 --pattern 'douyin-voice-*' --dir voice
+          find voice -name 'clone_*.wav' | sort
+          test "$(find voice -name 'clone_*.wav' | wc -l)" -eq 8
+      - name: Install free CPU CTC alignment dependencies
+        run: |
+          python -m pip install --quiet --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.8.0 torchaudio==2.8.0
+          python -m pip install --quiet --no-cache-dir 'transformers==4.57.3' 'numpy<2.3' soundfile
+      - name: Produce audio-aligned Chinese character time candidates
+        timeout-minutes: 14
+        env:
+          HF_HOME: /tmp/chenmu_ctc
+          HF_HUB_DISABLE_XET: '1'
+          OMP_NUM_THREADS: '4'
+          MKL_NUM_THREADS: '4'
+        run: |
+          python -u voice_clone_trial/force_align_short.py
+      - name: Upload text alignment metadata only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: private-short-ctc-alignment-candidates
+          path: results/
+          if-no-files-found: warn
+          retention-days: 2
