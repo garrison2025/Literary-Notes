@@ -1,0 +1,62 @@
+name: Chenmu private book CTC subtitle timing
+on:
+  push:
+    branches: [experiment/private-voice-clone-20261010]
+    paths: [.github/workflows/chenmu-book-ctc-align-20261011.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install CPU Chinese speech alignment model
+        run: |
+          python -m pip install -q --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.8.0 torchaudio==2.8.0
+          python -m pip install -q --no-cache-dir 'transformers==4.57.3' 'numpy<2.3' soundfile
+      - name: Recover authorized synthesized chapters (never original voice sample)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          mkdir -p /tmp/chenmu_dubs
+          for n in $(seq 1 15); do
+            gh run download 38102022426 --pattern 'chenmu-voice-*' --dir /tmp/chenmu_dubs && true || true
+            found=$(find /tmp/chenmu_dubs -name private_generated.wav -type f | wc -l)
+            echo "Synthetic chapters ready: $found / 8"
+            [ "$found" -eq 8 ] && break
+            sleep 20
+          done
+          mkdir -p generated_voice
+          python - <<'PY'
+          from pathlib import Path
+          import re,shutil
+          paths=list(Path('/tmp/chenmu_dubs').rglob('private_generated.wav'))
+          assert len(paths)==8, f'Expected 8 chapters, got {len(paths)}'
+          ids=set()
+          for p in paths:
+            match=re.search(r'chenmu-voice-(\d+)',str(p))
+            if not match:raise RuntimeError('Unexpected Actions artifact path:'+str(p))
+            i=int(match.group(1));ids.add(i)
+            shutil.copyfile(p,f'generated_voice/voice_{i:02}.wav')
+          assert ids==set(range(8))
+          PY
+      - name: Align authored Chinese script to actual speech
+        env:
+          HF_HOME: /tmp/chenmu_ctc
+          HF_HUB_DISABLE_XET: '1'
+          OMP_NUM_THREADS: '4'
+          MKL_NUM_THREADS: '4'
+        run: |
+          mkdir -p results
+          python -u chenmu-reading-skill/scripts/force_align.py             --job chenmu-reading-skill/jobs/active.json             --voice-dir generated_voice             --out results/ctc_alignment.json
+      - name: Upload timing metadata only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chenmu-weakness-alignment
+          path: results/
+          retention-days: 2
+          if-no-files-found: warn
