@@ -1,0 +1,19 @@
+{
+  "book_title": "示例书名",
+  "author": "作者（必须核实）",
+  "brand": "陈慕读书",
+  "platform": "抖音",
+  "title": "为什么你总是坚持不了？3分钟读懂一本书",
+  "subtitle": "本期核心观点",
+  "description": "本期陈慕读书带你理解核心观点。#陈慕读书 #读书分享",
+  "sources": [{"url": "https://example.com/verified", "description": "真实可核查的资料", "checked_at": "YYYY-MM-DD"}],
+  "chapters": [
+    {
+      "narration": "你是否也遇到这样的难题？其实，有一种更容易开始的方法。",
+      "scenes": [
+        {"text": "你是否也遇到这样的难题？", "action": "phone", "headline": "为什么总坚持不下去？"},
+        {"text": "其实，有一种更容易开始的方法。", "action": "reading", "headline": "从第一步开始"}
+      ]
+    }
+  ]
+}
