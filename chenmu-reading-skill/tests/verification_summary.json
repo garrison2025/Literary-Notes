@@ -1,0 +1,15 @@
+{
+  "name": "chenmu-reading-video",
+  "version": "1.0.0",
+  "status": "SMOKE_TESTED",
+  "unit_test_count": 9,
+  "unit_pass_count": 9,
+  "generated_sample_mp4": "True",
+  "sample_duration": 10.0,
+  "sample_video_dimensions": "1080x1920",
+  "sample_fps": 30,
+  "subtitle_frame_samples_checked": 6,
+  "qa_status": "NEEDS_MANUAL_TIMING_REVIEW",
+  "note": "Smoketest uses synthetic non-human tone; not a production voice-clone test. Previous private Qwen3 voice-clone runs belong to earlier video workflow.",
+  "account_skill_installation": "Not supported by available tools; stored in Library and private GitHub."
+}
