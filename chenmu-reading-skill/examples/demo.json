@@ -1,0 +1,22 @@
+{
+  "book_title":"测试主题：改变从两分钟开始",
+  "author":"仅供工程功能验证",
+  "brand":"陈慕读书",
+  "platform":"抖音",
+  "title":"改变为什么总是坚持不了？",
+  "subtitle":"从小行动开始",
+  "description":"本文件为技能工程测试，不是实际书籍解说。#陈慕读书",
+  "sources":[{"url":"https://example.com/demo-not-a-book","description":"工程测试的占位来源，非真实书籍","checked_at":"2026-10-11"}],
+  "source_checked": false,
+  "music_rights_checked":true,
+  "ai_declaration_prepared":true,
+  "chapters":[
+    {"narration":"为什么总是坚持不了？别担心。先拿起一本书，再读完第一页。小小的改变，也值得坚持。",
+     "scenes":[
+       {"text":"为什么总是坚持不了？","action":"phone","headline":"为什么改变这么难？"},
+       {"text":"别担心。","action":"calendar","headline":"第一步不求完美"},
+       {"text":"先拿起一本书，再读完第一页。","action":"reading","headline":"先读一页书"},
+       {"text":"小小的改变，也值得坚持。","action":"plant","headline":"把小行动重复下去"}
+     ]}
+  ]
+}
