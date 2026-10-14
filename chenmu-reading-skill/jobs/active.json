@@ -1,212 +1,272 @@
 {
-  "book_title": "忒修斯之船：什么让你还是你？",
-  "author": "普鲁塔克记述；霍布斯式思想实验",
-  "brand": "哲学知识短片",
+  "book_title": "人性的弱点",
+  "author": "戴尔·卡耐基（Dale Carnegie）",
+  "brand": "陈慕读书",
   "platform": "抖音",
-  "title": "如果你全身都变了，你还是你吗？忒修斯之船",
+  "title": "为什么你越讲道理，别人越不想听？《人性的弱点》讲透了",
   "subtitle": "停止无效争论，让人更愿意听你说",
-  "description": "从逐块修补的木船，到两艘同时存在的船，探讨个人同一性与时间中的持续性。本视频含本人授权AI克隆配音。",
+  "description": "你是不是越想说服一个人，对方越反感？卡耐基《人性的弱点》里，最值得用的不是套路，而是真诚欣赏、认真倾听、减少批评与尊重对方。3分钟读懂这些沟通方法。你最想改变哪种说话习惯？\n#陈慕读书 #人性的弱点 #读书分享 #沟通技巧 #好书推荐\n本视频使用AI辅助动画和本人授权的AI克隆配音。",
   "sources": [
     {
-      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:2008.01.0067:chapter=23",
-      "description": "Plutarch Life of Theseus §23",
-      "checked_at": "2026-10-14"
+      "url": "https://www.dalecarnegie.com/en/books/how-to-win-friends-influence-people",
+      "description": "卡耐基机构的作品、版本及主题介绍",
+      "checked_at": "2026-10-11"
     },
     {
-      "url": "https://www.khanacademy.org/partner-content/wi-phi/wiphi-metaphysics-epistemology/wiphi-metaphysics/v/ship-of-theseus",
-      "description": "Hobbes' reconstruction variant",
-      "checked_at": "2026-10-14"
+      "url": "https://www.dalecarnegie.com/en/resources/how-to-win-friends-and-influence-people-chapter-1",
+      "description": "作者机构第一章关于不要轻易批评的原书与导读",
+      "checked_at": "2026-10-11"
+    },
+    {
+      "url": "https://www.dalecarnegie.com/en-gb/resources/dale-carnegies-secrets-of-success",
+      "description": "卡耐基机构原则摘要：真诚赞美、倾听、避免争论、请教而非下令",
+      "checked_at": "2026-10-11"
+    },
+    {
+      "url": "https://www.simonandschuster.com/books/How-to-Win-Friends-and-Influence-People/Dale-Carnegie/Dale-Carnegie-Books/9780671027032",
+      "description": "官方出版商书籍信息及作者",
+      "checked_at": "2026-10-11"
     }
   ],
   "source_checked": true,
   "chapters": [
     {
-      "narration": "如果一艘船的所有木板，都被换掉。它，还是原来的那艘船吗？这个问题，被称为“忒修斯之船”。想象它每年都从同一个港口出发。",
+      "narration": "你有没有发现？越想说服一个人，他反而越不愿意听。你明明在讲道理，对方却觉得你在挑错。问题可能不在道理，而在说话的方式。今天，陈慕读书用三分钟，讲懂卡耐基的《人性的弱点》。这不是教人玩心眼，而是教你怎样真诚地与人相处。",
       "scenes": [
         {
-          "text": "如果一艘船的所有木板，都被换掉。",
-          "action": "identity",
-          "headline": "修理与延续"
+          "text": "你有没有发现？越想说服一个人，他反而越不愿意听。",
+          "action": "phone",
+          "headline": "为什么越劝越反感"
         },
         {
-          "text": "它，还是原来的那艘船吗？",
+          "text": "你明明在讲道理，对方却觉得你在挑错。",
           "action": "identity",
-          "headline": "修理与延续"
+          "headline": "被理解，比被纠正重要"
         },
         {
-          "text": "这个问题，被称为“忒修斯之船”。",
-          "action": "identity",
-          "headline": "修理与延续"
+          "text": "问题可能不在道理，而在说话的方式。",
+          "action": "habit",
+          "headline": "换一种表达"
         },
         {
-          "text": "想象它每年都从同一个港口出发。",
-          "action": "identity",
-          "headline": "修理与延续"
+          "text": "今天，陈慕读书用三分钟，讲懂卡耐基的《人性的弱点》。",
+          "action": "reading",
+          "headline": "三分钟读懂人性的弱点"
+        },
+        {
+          "text": "这不是教人玩心眼，而是教你怎样真诚地与人相处。",
+          "action": "walking",
+          "headline": "真诚，不是讨好"
         }
       ]
     },
     {
-      "narration": "直到有一天，第一块船板腐朽了。木匠拆下旧板，钉上一块新板。几年以后，又有一块必须更换。换掉的木板，越来越多。",
+      "narration": "第一件事，停止用批评打开对话。比如同事又把报告交晚了。你说：你怎么总是拖延？对方听到的，往往不是提醒，而是否定。换个问法：这次卡在哪里？我们怎么保证下次提前完成？指出问题可以很坚定，但不必让人难堪。",
       "scenes": [
         {
-          "text": "直到有一天，第一块船板腐朽了。",
-          "action": "identity",
-          "headline": "哪一艘是原船"
+          "text": "第一件事，停止用批评打开对话。",
+          "action": "phone",
+          "headline": "别一开口就批评"
         },
         {
-          "text": "木匠拆下旧板，钉上一块新板。",
-          "action": "identity",
-          "headline": "哪一艘是原船"
+          "text": "比如同事又把报告交晚了。你说：你怎么总是拖延？",
+          "action": "calendar",
+          "headline": "同事交晚了报告"
         },
         {
-          "text": "几年以后，又有一块必须更换。",
+          "text": "对方听到的，往往不是提醒，而是否定。",
           "action": "identity",
-          "headline": "哪一艘是原船"
+          "headline": "被否定的感受"
         },
         {
-          "text": "换掉的木板，越来越多。",
-          "action": "identity",
-          "headline": "哪一艘是原船"
+          "text": "换个问法：这次卡在哪里？我们怎么保证下次提前完成？",
+          "action": "habit",
+          "headline": "改成一起解决"
+        },
+        {
+          "text": "指出问题可以很坚定，但不必让人难堪。",
+          "action": "steps",
+          "headline": "坚定，不伤人"
         }
       ]
     },
     {
-      "narration": "直到最后，原来的木料一块也不剩。船还在航行，船员也叫它原来的名字。它有相同的航线，却没有相同的木头。如果只看材料，它已经完全变了。",
+      "narration": "第二件事，学会真诚地表达欣赏。有人帮你完成工作，只说一句辛苦了，可能没留下多少印象。不如说：你把那些杂乱的数据理清楚了，省了我很多时间。真正的赞美不是随便夸一句你好棒，而是让别人知道，他做的哪件事值得肯定。赞美如果只是为了交换好处，很快就会被听出来。",
       "scenes": [
         {
-          "text": "直到最后，原来的木料一块也不剩。",
+          "text": "第二件事，学会真诚地表达欣赏。",
           "action": "identity",
-          "headline": "个人同一性"
+          "headline": "真诚的欣赏"
         },
         {
-          "text": "船还在航行，船员也叫它原来的名字。",
-          "action": "identity",
-          "headline": "个人同一性"
+          "text": "有人帮你完成工作，只说一句辛苦了，可能没留下多少印象。",
+          "action": "chart",
+          "headline": "感谢，也要具体"
         },
         {
-          "text": "它有相同的航线，却没有相同的木头。",
-          "action": "identity",
-          "headline": "个人同一性"
+          "text": "不如说：你把那些杂乱的数据理清楚了，省了我很多时间。",
+          "action": "goals",
+          "headline": "看见具体贡献"
         },
         {
-          "text": "如果只看材料，它已经完全变了。",
-          "action": "identity",
-          "headline": "个人同一性"
+          "text": "真正的赞美不是随便夸一句你好棒，而是让别人知道，他做的哪件事值得肯定。",
+          "action": "habit",
+          "headline": "欣赏要具体"
+        },
+        {
+          "text": "赞美如果只是为了交换好处，很快就会被听出来。",
+          "action": "phone",
+          "headline": "不要用赞美交换好处"
         }
       ]
     },
     {
-      "narration": "但这还不是最棘手的部分。拆下来的旧木板，被人保存了起来。有人用这些旧木，再造出另一艘船。现在，港口里停着两艘船。",
+      "narration": "第三件事，先对别人感兴趣，再期待别人对你感兴趣。朋友跟你聊最近的烦恼，你急着分享自己的经历，甚至立刻给建议。可他也许只希望你先听完。你可以问：这件事最让你难受的是什么？认真倾听、记住对方在意的事情，比背一百句漂亮的社交话术有用。",
       "scenes": [
         {
-          "text": "但这还不是最棘手的部分。",
-          "action": "identity",
-          "headline": "修理与延续"
+          "text": "第三件事，先对别人感兴趣，再期待别人对你感兴趣。",
+          "action": "walking",
+          "headline": "先关心对方"
         },
         {
-          "text": "拆下来的旧木板，被人保存了起来。",
-          "action": "identity",
-          "headline": "修理与延续"
+          "text": "朋友跟你聊最近的烦恼，你急着分享自己的经历，甚至立刻给建议。",
+          "action": "phone",
+          "headline": "听，还没听完"
         },
         {
-          "text": "有人用这些旧木，再造出另一艘船。",
+          "text": "可他也许只希望你先听完。你可以问：这件事最让你难受的是什么？",
           "action": "identity",
-          "headline": "修理与延续"
+          "headline": "让对方把话说完"
         },
         {
-          "text": "现在，港口里停着两艘船。",
-          "action": "identity",
-          "headline": "修理与延续"
+          "text": "认真倾听、记住对方在意的事情，比背一百句漂亮的社交话术有用。",
+          "action": "reading",
+          "headline": "倾听，比话术有用"
         }
       ]
     },
     {
-      "narration": "第一艘，保留了修理与航行的历史。第二艘，保留了最初的全部木料。哪一艘，才是真正的忒修斯之船？把身份交给材料，答案是一艘。",
+      "narration": "第四件事，别一上来就争输赢。意见不同的时候，我们很容易开始找证据，证明只有自己才是对的。你可以先说：我理解你为什么会这样想。再讲清自己的担心。理解对方，不等于放弃立场；尊重观点，也不意味着所有观点都正确。如果确实是自己错了，尽早承认，比硬撑更有力量。",
       "scenes": [
         {
-          "text": "第一艘，保留了修理与航行的历史。",
-          "action": "identity",
-          "headline": "哪一艘是原船"
+          "text": "第四件事，别一上来就争输赢。",
+          "action": "chart",
+          "headline": "争赢了，关系输了"
         },
         {
-          "text": "第二艘，保留了最初的全部木料。",
-          "action": "identity",
-          "headline": "哪一艘是原船"
+          "text": "意见不同的时候，我们很容易开始找证据，证明只有自己才是对的。",
+          "action": "goals",
+          "headline": "急着证明自己"
         },
         {
-          "text": "哪一艘，才是真正的忒修斯之船？",
+          "text": "你可以先说：我理解你为什么会这样想。再讲清自己的担心。",
           "action": "identity",
-          "headline": "哪一艘是原船"
+          "headline": "先理解，再表达"
         },
         {
-          "text": "把身份交给材料，答案是一艘。",
-          "action": "identity",
-          "headline": "哪一艘是原船"
+          "text": "理解对方，不等于放弃立场；尊重观点，也不意味着所有观点都正确。",
+          "action": "steps",
+          "headline": "尊重，不等于认同"
+        },
+        {
+          "text": "如果确实是自己错了，尽早承认，比硬撑更有力量。",
+          "action": "restart",
+          "headline": "承认错误，也是力量"
         }
       ]
     },
     {
-      "narration": "把身份交给连续的经历，答案又不同。哲学家争论的，是“同一”究竟指什么。而这个疑问，不只属于木头和船。翻出十年前的照片，你已改变很多。",
+      "narration": "第五件事，让对方愿意参与决定。你想让孩子整理房间，或者请同事调整方案。直接下命令，可能只能换来敷衍。试着提出一个具体问题：你觉得先从哪一步做起更合适？当人有机会表达想法，就更可能认真承担接下来的行动。",
       "scenes": [
         {
-          "text": "把身份交给连续的经历，答案又不同。",
-          "action": "identity",
-          "headline": "个人同一性"
+          "text": "第五件事，让对方愿意参与决定。",
+          "action": "habit",
+          "headline": "让对方参与"
         },
         {
-          "text": "哲学家争论的，是“同一”究竟指什么。",
-          "action": "identity",
-          "headline": "个人同一性"
+          "text": "你想让孩子整理房间，或者请同事调整方案。",
+          "action": "reading",
+          "headline": "孩子与同事的难题"
         },
         {
-          "text": "而这个疑问，不只属于木头和船。",
-          "action": "identity",
-          "headline": "个人同一性"
+          "text": "直接下命令，可能只能换来敷衍。",
+          "action": "phone",
+          "headline": "命令，换来敷衍"
         },
         {
-          "text": "翻出十年前的照片，你已改变很多。",
-          "action": "identity",
-          "headline": "个人同一性"
+          "text": "试着提出一个具体问题：你觉得先从哪一步做起更合适？",
+          "action": "steps",
+          "headline": "用问题代替命令"
+        },
+        {
+          "text": "当人有机会表达想法，就更可能认真承担接下来的行动。",
+          "action": "walking",
+          "headline": "参与，带来责任"
         }
       ]
     },
     {
-      "narration": "你的习惯、想法，可能早已不同。有些记忆模糊了，有些关系保留下来。但你还是会自然地说：“那就是我。”也许，我们是一条持续展开的生命轨迹。",
+      "narration": "这些方法听起来简单，但最难的是在情绪上来的那一刻用出来。比如家里有人忘记关灯，你正想脱口而出：怎么又忘了！先停两秒，换成：出门前我们一起检查一下，好吗？再比如开会有分歧，先问一句：你的顾虑是什么？不是每个人都会立刻改变，但至少你没有让沟通一开始就变成对抗。",
       "scenes": [
         {
-          "text": "你的习惯、想法，可能早已不同。",
-          "action": "identity",
-          "headline": "修理与延续"
+          "text": "这些方法听起来简单，但最难的是在情绪上来的那一刻用出来。",
+          "action": "clock",
+          "headline": "道理简单，做到很难"
         },
         {
-          "text": "有些记忆模糊了，有些关系保留下来。",
-          "action": "identity",
-          "headline": "修理与延续"
+          "text": "比如家里有人忘记关灯，你正想脱口而出：怎么又忘了！",
+          "action": "phone",
+          "headline": "别急着发火"
         },
         {
-          "text": "但你还是会自然地说：“那就是我。”",
-          "action": "identity",
-          "headline": "修理与延续"
+          "text": "先停两秒，换成：出门前我们一起检查一下，好吗？",
+          "action": "clock",
+          "headline": "先停两秒"
         },
         {
-          "text": "也许，我们是一条持续展开的生命轨迹。",
+          "text": "再比如开会有分歧，先问一句：你的顾虑是什么？",
           "action": "identity",
-          "headline": "修理与延续"
+          "headline": "问问顾虑"
+        },
+        {
+          "text": "不是每个人都会立刻改变，但至少你没有让沟通一开始就变成对抗。",
+          "action": "habit",
+          "headline": "让对话继续"
         }
       ]
     },
     {
-      "narration": "也许“相同”的判断，取决于我们问什么。那么，十年后的你，还是今天的你吗？",
+      "narration": "读完《人性的弱点》，我最想留下的不是社交技巧清单。而是三个提醒：少一点居高临下的批评，多一点具体真诚的欣赏。先把对方的话听完，再表达自己的意见。下一次沟通不顺时，你不必立刻改变别人。先试着改变一句话的说法，也许关系就会有一点不同。这里是陈慕读书。你有没有一次，因为换了说法，事情就顺利了？",
       "scenes": [
         {
-          "text": "也许“相同”的判断，取决于我们问什么。",
-          "action": "identity",
-          "headline": "哪一艘是原船"
+          "text": "读完《人性的弱点》，我最想留下的不是社交技巧清单。",
+          "action": "reading",
+          "headline": "一本书，不只是技巧"
         },
         {
-          "text": "那么，十年后的你，还是今天的你吗？",
+          "text": "而是三个提醒：少一点居高临下的批评，多一点具体真诚的欣赏。",
+          "action": "habit",
+          "headline": "少批评，多欣赏"
+        },
+        {
+          "text": "先把对方的话听完，再表达自己的意见。",
           "action": "identity",
-          "headline": "哪一艘是原船"
+          "headline": "先听，再说"
+        },
+        {
+          "text": "下一次沟通不顺时，你不必立刻改变别人。",
+          "action": "walking",
+          "headline": "先从自己开始"
+        },
+        {
+          "text": "先试着改变一句话的说法，也许关系就会有一点不同。",
+          "action": "restart",
+          "headline": "改变，从一句话开始"
+        },
+        {
+          "text": "这里是陈慕读书。你有没有一次，因为换了说法，事情就顺利了？",
+          "action": "reading",
+          "headline": "评论区说说你的经历"
         }
       ]
     }
