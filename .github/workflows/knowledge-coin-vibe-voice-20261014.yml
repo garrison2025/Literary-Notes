@@ -1,0 +1,78 @@
+name: Vibe Knowledge Private Coin Narration
+on:
+  push:
+    branches: [experiment/private-voice-clone-20261010]
+    paths:
+      - .github/workflows/knowledge-coin-vibe-voice-20261014.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch existing authorized reference privately
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python - <<'PY'
+          import os,urllib.request,json,base64
+          url='https://api.github.com/repos/garrison2025/Literary-Notes/git/blobs/74dbd0b27980d8c75ba95ea04710b8da83c1a48f'
+          req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+          with urllib.request.urlopen(req,timeout=45) as resp:j=json.load(resp)
+          assert j['encoding']=='base64'
+          raw=base64.b64decode(j['content'])
+          assert len(raw)>10000 and raw[:4]==b'OggS'
+          open('/tmp/private_reference.ogg','wb').write(raw)
+          print('Private reference verified (contents never uploaded)')
+          PY
+          ffmpeg -loglevel error -y -i /tmp/private_reference.ogg -ac 1 -ar 24000 /tmp/private_reference.wav
+          rm -f /tmp/private_reference.ogg
+      - name: Install offline Qwen3 voice synthesizer
+        run: |
+          python -m pip install -q --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.8.0 torchaudio==2.8.0
+          python -m pip install -q --no-cache-dir qwen-tts==0.1.1
+      - name: Generate 6 aligned narration segments in owner's cloned voice
+        timeout-minutes: 42
+        env:
+          HF_HOME: /tmp/qwen-vibe-voice
+          HF_HUB_DISABLE_XET: '1'
+          MKL_NUM_THREADS: '4'
+          OMP_NUM_THREADS: '4'
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          mkdir -p output
+          cat >/tmp/vibe_voice.py <<'PY'
+          import json,torch,soundfile as sf
+          from qwen_tts import Qwen3TTSModel
+          texts=["一枚公平的硬币，连续五次都是正面。","第六次，反面会更容易出现吗？","不会。硬币不会记得自己刚才落在哪一面。","每一次抛起，都是一次全新的实验。","正面百分之五十，反面百分之五十。","过去的结果，不会改变下一次的概率。"]
+          torch.set_num_threads(4)
+          model=Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-0.6B-Base',device_map='cpu',dtype=torch.float32,attn_implementation='eager')
+          manifest=[]
+          for i,s in enumerate(texts):
+              with torch.inference_mode():
+                  wavs,sr=model.generate_voice_clone(text=s,language='Chinese',ref_audio='/tmp/private_reference.wav',ref_text='大家好，今天想和你分享一本，我觉得很值得读的书。',max_new_tokens=570)
+              fn=f'voice_{i:02d}.wav'
+              sf.write('output/'+fn,wavs[0],sr)
+              dur=len(wavs[0])/sr
+              if not 1.3<dur<22:raise RuntimeError(f'Bad duration {i}:{dur}')
+              manifest.append({'index':i,'text':s,'duration':round(dur,3),'file':fn})
+              print('Generated',i,'seconds',round(dur,2),flush=True)
+          with open('output/segments.json','w') as f:json.dump({'model':'Qwen3-TTS-12Hz-0.6B-Base','rate':'native 1.0x','segments':manifest},f,ensure_ascii=False,indent=2)
+          PY
+          python -u /tmp/vibe_voice.py
+          rm -f /tmp/private_reference.wav /tmp/vibe_voice.py
+      - name: Upload synthesized segments ONLY
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: private-coin-vibe-voice
+          path: output/
+          if-no-files-found: error
+          retention-days: 1
