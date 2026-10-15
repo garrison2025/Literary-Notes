@@ -2,7 +2,7 @@ name: Chenmu Rawls Private Voice 20261015
 on:
   push:
     branches: [experiment/private-voice-clone-20261010]
-    paths: [voice_clone_trial/rawls_narration_20261015.json]
+    paths: [voice_clone_trial/rawls_narration_20261015.json, .github/workflows/chenmu-rawls-voice-20261015.yml]
 permissions:
   contents: read
 jobs:
@@ -21,6 +21,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
           python - <<'PY'
           import os,json,base64,urllib.request
           url='https://api.github.com/repos/garrison2025/Literary-Notes/git/blobs/74dbd0b27980d8c75ba95ea04710b8da83c1a48f'
