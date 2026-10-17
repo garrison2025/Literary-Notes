@@ -1,0 +1,91 @@
+name: Chenmu Philosophy Private Daily Voice
+on:
+  push:
+    branches: [experiment/private-voice-clone-20261010]
+    paths:
+      - 'voice_clone_trial/philosophy_daily/*.json'
+permissions:
+  contents: read
+jobs:
+  synthesize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate latest private script
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          python - <<'PY'
+          import json,glob,os
+          paths=sorted(glob.glob('voice_clone_trial/philosophy_daily/*.json'))
+          assert paths, 'No private philosophy scripts found'
+          path=paths[-1]
+          job=json.load(open(path,encoding='utf-8'))
+          assert len(job['segments'])==8, 'Exactly 8 segments required'
+          i=int(os.environ['PART'])
+          txt=job['segments'][i]['zh'].strip()
+          assert 8<=len(txt)<=230, 'Segment size invalid'
+          assert job.get('authorized_private_voice') is True
+          print('Validated',os.path.basename(path),'segment',i,'characters',len(txt))
+          PY
+      - name: Prepare authorized private reference
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python - <<'PY'
+          import os,json,base64,urllib.request
+          url='https://api.github.com/repos/garrison2025/Literary-Notes/git/blobs/74dbd0b27980d8c75ba95ea04710b8da83c1a48f'
+          req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+          with urllib.request.urlopen(req,timeout=45) as rsp: data=json.load(rsp)
+          raw=base64.b64decode(data['content'])
+          assert len(raw)>10000 and raw[:4]==b'OggS'
+          with open('/tmp/private_reference.ogg','wb') as f:f.write(raw)
+          PY
+          ffmpeg -hide_banner -loglevel error -y -i /tmp/private_reference.ogg -ac 1 -ar 24000 /tmp/private_reference.wav
+          rm -f /tmp/private_reference.ogg
+      - name: Install CPU private voice generator
+        run: |
+          python -m pip install -q --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.8.0 torchaudio==2.8.0
+          python -m pip install -q --no-cache-dir qwen-tts==0.1.1 soundfile
+      - name: Synthesize standard-rate cloned narration
+        env:
+          PART: ${{ matrix.part }}
+          HF_HOME: /tmp/private-qwen
+          HF_HUB_DISABLE_XET: '1'
+          OMP_NUM_THREADS: '4'
+          MKL_NUM_THREADS: '4'
+          TOKENIZERS_PARALLELISM: 'false'
+        timeout-minutes: 19
+        run: |
+          mkdir -p private_out
+          python - <<'PY'
+          import os,json,glob,torch,soundfile as sf
+          from qwen_tts import Qwen3TTSModel
+          i=int(os.environ['PART'])
+          path=sorted(glob.glob('voice_clone_trial/philosophy_daily/*.json'))[-1]
+          txt=json.load(open(path,encoding='utf-8'))['segments'][i]['zh']
+          torch.set_num_threads(4)
+          m=Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-0.6B-Base',device_map='cpu',dtype=torch.float32,attn_implementation='eager')
+          with torch.inference_mode():
+              wavs,sr=m.generate_voice_clone(text=txt,language='Chinese',ref_audio='/tmp/private_reference.wav',ref_text='大家好，今天想和你分享一本，我觉得很值得读的书。',max_new_tokens=max(1800,len(txt)*24))
+          sec=len(wavs[0])/sr
+          assert 3 < sec < 55, 'Unexpected segment duration'
+          sf.write('private_out/part_%02d.wav'%i,wavs[0],sr)
+          print('Completed private philosophy voice segment',i,round(sec,2),'seconds',flush=True)
+          PY
+      - name: Upload synthesized speech (not reference)
+        uses: actions/upload-artifact@v4
+        with:
+          name: philosophy-private-voice-${{ github.run_id }}-${{ matrix.part }}
+          path: private_out/part_*.wav
+          if-no-files-found: error
+          retention-days: 2
