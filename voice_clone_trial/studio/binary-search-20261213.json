@@ -1,0 +1,39 @@
+{
+  "authorized_private_voice": true,
+  "topic": "AI-Video-Studio 二分查找60秒修订版",
+  "rate": "native 1.0x",
+  "segments": [
+    {
+      "scene": "hook",
+      "zh": "六十四个有序数字，怎么快速找到三十七？"
+    },
+    {
+      "scene": "rule",
+      "zh": "中间是三十二，太小了，排除左侧和中点。"
+    },
+    {
+      "scene": "first",
+      "zh": "四十八、四十都太大，依次排除右侧。"
+    },
+    {
+      "scene": "second",
+      "zh": "三十六太小，三十八太大，只剩三十七。"
+    },
+    {
+      "scene": "found",
+      "zh": "第六次比较，找到了目标三十七。"
+    },
+    {
+      "scene": "cost",
+      "zh": "本例顺序查找三十七次，二分只需六次。"
+    },
+    {
+      "scene": "trap",
+      "zh": "乱序时，目标可能藏在错误排除的一侧。"
+    },
+    {
+      "scene": "summary",
+      "zh": "二分查找的关键，是有序数据和安全排除。"
+    }
+  ]
+}
