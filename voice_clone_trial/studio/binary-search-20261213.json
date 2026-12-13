@@ -35,5 +35,6 @@
       "scene": "summary",
       "zh": "二分查找的关键，是有序数据和安全排除。"
     }
-  ]
+  ],
+  "runtime_revision": 2
 }
