@@ -1,0 +1,324 @@
+{
+  "authorized_private_voice": true,
+  "topic": "删除的文件，真的消失了吗？",
+  "rate": "native 1.0x",
+  "mode": "continuous_paragraph",
+  "segments": [
+    {
+      "scene": "hook",
+      "zh": "你有没有过这样的经历？一不小心，把一张很重要的照片删了。连回收站也清空了，才突然想起来，这张照片根本没有备份。可奇怪的是，有些被彻底删除的文件，居然还能被找回来。它们到底去了哪里？",
+      "spoken": "你有没有过这样的经历？一不小心，把一张很重要的照片删了。连回收站也清空了，才突然想起来，这张照片根本没有备份。可奇怪的是，有些被彻底删除的文件，居然还能被找回来。它们到底去了哪里？",
+      "captions": [
+        {
+          "text": "你有没有过这样的经历？",
+          "spoken": "你有没有过这样的经历？",
+          "en": "Ever had this happen?"
+        },
+        {
+          "text": "一不小心，把一张很重要的照片删了。",
+          "spoken": "一不小心，把一张很重要的照片删了。",
+          "en": "You accidentally delete an important photo."
+        },
+        {
+          "text": "连回收站也清空了，才突然想起来，",
+          "spoken": "连回收站也清空了，才突然想起来，",
+          "en": "Only after emptying the Recycle Bin do you realize"
+        },
+        {
+          "text": "这张照片根本没有备份。",
+          "spoken": "这张照片根本没有备份。",
+          "en": "you never backed it up."
+        },
+        {
+          "text": "可奇怪的是，有些被彻底删除的文件，",
+          "spoken": "可奇怪的是，有些被彻底删除的文件，",
+          "en": "Yet strangely, some permanently deleted files"
+        },
+        {
+          "text": "居然还能被找回来。",
+          "spoken": "居然还能被找回来。",
+          "en": "can still be recovered."
+        },
+        {
+          "text": "它们到底去了哪里？",
+          "spoken": "它们到底去了哪里？",
+          "en": "Where did they go?"
+        }
+      ]
+    },
+    {
+      "scene": "bin",
+      "zh": "先说一个大家都熟悉的东西：回收站。在电脑上，普通的删除操作，往往只是把文件放进了回收站。只要它还在那里，就有机会直接恢复。可如果连回收站都清空了呢？这就要从电脑保存文件的方式说起。",
+      "spoken": "先说一个大家都熟悉的东西：回收站。在电脑上，普通的删除操作，往往只是把文件放进了回收站。只要它还在那里，就有机会直接恢复。可如果连回收站都清空了呢？这就要从电脑保存文件的方式说起。",
+      "captions": [
+        {
+          "text": "先说一个大家都熟悉的东西：回收站。",
+          "spoken": "先说一个大家都熟悉的东西：回收站。",
+          "en": "Let's start with the familiar Recycle Bin."
+        },
+        {
+          "text": "在电脑上，普通的删除操作，",
+          "spoken": "在电脑上，普通的删除操作，",
+          "en": "On a computer, an ordinary delete"
+        },
+        {
+          "text": "往往只是把文件放进了回收站。",
+          "spoken": "往往只是把文件放进了回收站。",
+          "en": "often just moves the file into the Recycle Bin."
+        },
+        {
+          "text": "只要它还在那里，就有机会直接恢复。",
+          "spoken": "只要它还在那里，就有机会直接恢复。",
+          "en": "While it's there, you can usually restore it."
+        },
+        {
+          "text": "可如果连回收站都清空了呢？",
+          "spoken": "可如果连回收站都清空了呢？",
+          "en": "But what if you've emptied it too?"
+        },
+        {
+          "text": "这就要从电脑保存文件的方式说起。",
+          "spoken": "这就要从电脑保存文件的方式说起。",
+          "en": "To answer that, let's see how files are stored."
+        }
+      ]
+    },
+    {
+      "scene": "index",
+      "zh": "想象一下，你走进了一座图书馆。为了找到一本书，你先去查目录，再根据目录找到它所在的书架。电脑管理文件，也有类似的思路。它不仅保存照片本身，还记录照片叫什么，存放在什么位置。删除文件时，有时只是移除了这些记录，并告诉系统，这块空间可以重新使用了。",
+      "spoken": "想象一下，你走进了一座图书馆。为了找到一本书，你先去查目录，再根据目录找到它所在的书架。电脑管理文件，也有类似的思路。它不仅保存照片本身，还记录照片叫什么，存放在什么位置。删除文件时，有时只是移除了这些记录，并告诉系统，这块空间可以重新使用了。",
+      "captions": [
+        {
+          "text": "想象一下，你走进了一座图书馆。",
+          "spoken": "想象一下，你走进了一座图书馆。",
+          "en": "Imagine walking into a library."
+        },
+        {
+          "text": "为了找到一本书，你先去查目录，",
+          "spoken": "为了找到一本书，你先去查目录，",
+          "en": "To find a book, you check the catalog,"
+        },
+        {
+          "text": "再根据目录找到它所在的书架。",
+          "spoken": "再根据目录找到它所在的书架。",
+          "en": "then follow it to the right shelf."
+        },
+        {
+          "text": "电脑管理文件，也有类似的思路。",
+          "spoken": "电脑管理文件，也有类似的思路。",
+          "en": "A computer manages files in a somewhat similar way."
+        },
+        {
+          "text": "它不仅保存照片本身，",
+          "spoken": "它不仅保存照片本身，",
+          "en": "It stores not just the photo,"
+        },
+        {
+          "text": "还记录照片叫什么，存放在什么位置。",
+          "spoken": "还记录照片叫什么，存放在什么位置。",
+          "en": "but its name and where its data is stored."
+        },
+        {
+          "text": "删除文件时，有时只是移除了这些记录，",
+          "spoken": "删除文件时，有时只是移除了这些记录，",
+          "en": "Deleting a file can remove its references"
+        },
+        {
+          "text": "并告诉系统，这块空间可以重新使用了。",
+          "spoken": "并告诉系统，这块空间可以重新使用了。",
+          "en": "and mark the space as available for reuse."
+        }
+      ]
+    },
+    {
+      "scene": "overwrite",
+      "zh": "就好像图书馆把一本书从目录里划掉了，却还没有把书从架子上拿走。对机械硬盘来说，只要原来的数据没有被覆盖，就有可能通过恢复工具找回一部分内容。可一旦新的文件占用了这块空间，原来的数据就可能再也找不回来了。",
+      "spoken": "就好像图书馆把一本书从目录里划掉了，却还没有把书从架子上拿走。对机械硬盘来说，只要原来的数据没有被覆盖，就有可能通过恢复工具找回一部分内容。可一旦新的文件占用了这块空间，原来的数据就可能再也找不回来了。",
+      "captions": [
+        {
+          "text": "就好像图书馆把一本书从目录里划掉了，",
+          "spoken": "就好像图书馆把一本书从目录里划掉了，",
+          "en": "It's like crossing a book off the catalog"
+        },
+        {
+          "text": "却还没有把书从架子上拿走。",
+          "spoken": "却还没有把书从架子上拿走。",
+          "en": "before taking it off the shelf."
+        },
+        {
+          "text": "对机械硬盘来说，只要原来的数据没有被覆盖，",
+          "spoken": "对机械硬盘来说，只要原来的数据没有被覆盖，",
+          "en": "On a hard drive, if the old data isn't overwritten,"
+        },
+        {
+          "text": "就有可能通过恢复工具找回一部分内容。",
+          "spoken": "就有可能通过恢复工具找回一部分内容。",
+          "en": "recovery tools may retrieve some of it."
+        },
+        {
+          "text": "可一旦新的文件占用了这块空间，",
+          "spoken": "可一旦新的文件占用了这块空间，",
+          "en": "But once new files occupy that space,"
+        },
+        {
+          "text": "原来的数据就可能再也找不回来了。",
+          "spoken": "原来的数据就可能再也找不回来了。",
+          "en": "the original data may be lost for good."
+        }
+      ]
+    },
+    {
+      "scene": "ssd",
+      "zh": "不过，现在很多电脑用的是固态硬盘。这时候，情况就不太一样了。系统可以向硬盘发送删除通知，告诉它哪些位置里的数据已经不再需要。硬盘的控制器可以在之后清理这些空间。所以，即使你没有主动存入新文件，刚删除的照片，也可能已经无法恢复。",
+      "spoken": "不过，现在很多电脑用的是固态硬盘。这时候，情况就不太一样了。系统可以向硬盘发送删除通知，告诉它哪些位置里的数据已经不再需要。硬盘的控制器可以在之后清理这些空间。所以，即使你没有主动存入新文件，刚删除的照片，也可能已经无法恢复。",
+      "captions": [
+        {
+          "text": "不过，现在很多电脑用的是固态硬盘。",
+          "spoken": "不过，现在很多电脑用的是固态硬盘。",
+          "en": "But many computers now use solid-state drives."
+        },
+        {
+          "text": "这时候，情况就不太一样了。",
+          "spoken": "这时候，情况就不太一样了。",
+          "en": "Here, things work differently."
+        },
+        {
+          "text": "系统可以向硬盘发送删除通知，",
+          "spoken": "系统可以向硬盘发送删除通知，",
+          "en": "The system can notify the drive about deleted data,"
+        },
+        {
+          "text": "告诉它哪些位置里的数据已经不再需要。",
+          "spoken": "告诉它哪些位置里的数据已经不再需要。",
+          "en": "telling it which data is no longer needed."
+        },
+        {
+          "text": "硬盘的控制器可以在之后清理这些空间。",
+          "spoken": "硬盘的控制器可以在之后清理这些空间。",
+          "en": "The drive controller can reclaim that space later."
+        },
+        {
+          "text": "所以，即使你没有主动存入新文件，",
+          "spoken": "所以，即使你没有主动存入新文件，",
+          "en": "So even if you haven't saved anything new,"
+        },
+        {
+          "text": "刚删除的照片，也可能已经无法恢复。",
+          "spoken": "刚删除的照片，也可能已经无法恢复。",
+          "en": "a recently deleted photo may already be unrecoverable."
+        }
+      ]
+    },
+    {
+      "scene": "recover",
+      "zh": "那如果真的误删了重要文件，该怎么办？第一件事，不是急着下载一堆恢复软件。而是尽量停止向原来的硬盘写入新数据。再去看看回收站、备份和云端历史版本。如果需要使用恢复工具，也尽量把工具和恢复出来的文件放到别的硬盘。但记住，没有一种方法能保证全部找回。",
+      "spoken": "那如果真的误删了重要文件，该怎么办？第一件事，不是急着下载一堆恢复软件。而是尽量停止向原来的硬盘写入新数据。再去看看回收站、备份和云端历史版本。如果需要使用恢复工具，也尽量把工具和恢复出来的文件放到别的硬盘。但记住，没有一种方法能保证全部找回。",
+      "captions": [
+        {
+          "text": "那如果真的误删了重要文件，该怎么办？",
+          "spoken": "那如果真的误删了重要文件，该怎么办？",
+          "en": "What should you do if you delete something important?"
+        },
+        {
+          "text": "第一件事，不是急着下载一堆恢复软件。",
+          "spoken": "第一件事，不是急着下载一堆恢复软件。",
+          "en": "Don't rush to download recovery software."
+        },
+        {
+          "text": "而是尽量停止向原来的硬盘写入新数据。",
+          "spoken": "而是尽量停止向原来的硬盘写入新数据。",
+          "en": "First, avoid writing new data to the affected drive."
+        },
+        {
+          "text": "再去看看回收站、备份和云端历史版本。",
+          "spoken": "再去看看回收站、备份和云端历史版本。",
+          "en": "Check the Recycle Bin, backups, and cloud file history."
+        },
+        {
+          "text": "如果需要使用恢复工具，",
+          "spoken": "如果需要使用恢复工具，",
+          "en": "If you need a recovery tool,"
+        },
+        {
+          "text": "也尽量把工具和恢复出来的文件放到别的硬盘。",
+          "spoken": "也尽量把工具和恢复出来的文件放到别的硬盘。",
+          "en": "use a different drive for the tool and recovered files."
+        },
+        {
+          "text": "但记住，没有一种方法能保证全部找回。",
+          "spoken": "但记住，没有一种方法能保证全部找回。",
+          "en": "Remember, no method guarantees a full recovery."
+        }
+      ]
+    },
+    {
+      "scene": "privacy",
+      "zh": "这个原理还提醒我们另一件事。如果你准备卖掉一台旧电脑，光删除文件、清空回收站，并不一定够。应该根据设备类型，使用可靠的安全清除方式，同时注意其他设备和云端有没有留下副本。",
+      "spoken": "这个原理还提醒我们另一件事。如果你准备卖掉一台旧电脑，光删除文件、清空回收站，并不一定够。应该根据设备类型，使用可靠的安全清除方式，同时注意其他设备和云端有没有留下副本。",
+      "captions": [
+        {
+          "text": "这个原理还提醒我们另一件事。",
+          "spoken": "这个原理还提醒我们另一件事。",
+          "en": "This principle also tells us something else."
+        },
+        {
+          "text": "如果你准备卖掉一台旧电脑，",
+          "spoken": "如果你准备卖掉一台旧电脑，",
+          "en": "If you're going to sell an old computer,"
+        },
+        {
+          "text": "光删除文件、清空回收站，并不一定够。",
+          "spoken": "光删除文件、清空回收站，并不一定够。",
+          "en": "deleting files and emptying the bin may not be enough."
+        },
+        {
+          "text": "应该根据设备类型，使用可靠的安全清除方式，",
+          "spoken": "应该根据设备类型，使用可靠的安全清除方式，",
+          "en": "Use a reliable sanitization method suited to the device,"
+        },
+        {
+          "text": "同时注意其他设备和云端有没有留下副本。",
+          "spoken": "同时注意其他设备和云端有没有留下副本。",
+          "en": "and check whether copies remain elsewhere or in the cloud."
+        }
+      ]
+    },
+    {
+      "scene": "end",
+      "zh": "原来，在数字世界里，看不见一个文件，和它真的不存在，有时候是两回事。与其等到误删之后想办法找回，不如在重要的照片还在的时候，就给它们多留一份备份。",
+      "spoken": "原来，在数字世界里，看不见一个文件，和它真的不存在，有时候是两回事。与其等到误删之后想办法找回，不如在重要的照片还在的时候，就给它们多留一份备份。",
+      "captions": [
+        {
+          "text": "原来，在数字世界里，",
+          "spoken": "原来，在数字世界里，",
+          "en": "In the digital world,"
+        },
+        {
+          "text": "看不见一个文件，和它真的不存在，",
+          "spoken": "看不见一个文件，和它真的不存在，",
+          "en": "not being able to see a file"
+        },
+        {
+          "text": "有时候是两回事。",
+          "spoken": "有时候是两回事。",
+          "en": "isn't always the same as it being gone."
+        },
+        {
+          "text": "与其等到误删之后想办法找回，",
+          "spoken": "与其等到误删之后想办法找回，",
+          "en": "Rather than relying on recovery after a mistake,"
+        },
+        {
+          "text": "不如在重要的照片还在的时候，",
+          "spoken": "不如在重要的照片还在的时候，",
+          "en": "while those important photos still exist,"
+        },
+        {
+          "text": "就给它们多留一份备份。",
+          "spoken": "就给它们多留一份备份。",
+          "en": "make another backup."
+        }
+      ]
+    }
+  ]
+}
