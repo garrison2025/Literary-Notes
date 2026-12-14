@@ -4,6 +4,7 @@ on:
     branches: [experiment/private-voice-clone-20261010]
     paths:
       - 'voice_clone_trial/studio/chenmu-ep02-delete.json'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -43,7 +44,7 @@ jobs:
       - name: Install CPU private voice generator
         run: |
           python -m pip install -q --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.8.0 torchaudio==2.8.0
-          python -m pip install -q --no-cache-dir qwen-tts==0.1.1 soundfile
+          python -m pip install -q --no-cache-dir qwen-tts==0.1.1 soundfile opencc-python-reimplemented==0.1.7
       - name: Synthesize owner voice at native standard speed
         env:
           PART: ${{ matrix.group }}
@@ -54,6 +55,13 @@ jobs:
           TOKENIZERS_PARALLELISM: 'false'
         run: |
           python voice_clone_trial/studio/synthesize_paragraphs.py voice_clone_trial/studio/chenmu-ep02-delete.json
+      - name: Preserve synthesized paragraphs before alignment
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-owner-ep02-audio-${{ matrix.group }}
+          path: studio_out/
+          retention-days: 1
+          if-no-files-found: error
       - name: Align actual paragraph speech to captions
         env:
           HF_HOME: /tmp/private-qwen
@@ -61,15 +69,15 @@ jobs:
           OMP_NUM_THREADS: '4'
           TOKENIZERS_PARALLELISM: 'false'
         run: |
-          python voice_clone_trial/studio/align_paragraphs.py voice_clone_trial/studio/chenmu-ep02-delete.json
+          python voice_clone_trial/studio/align_paragraphs_ep02.py voice_clone_trial/studio/chenmu-ep02-delete.json
       - name: Remove ephemeral private reference
         if: ${{ always() }}
         run: rm -f /tmp/private_reference.wav /tmp/private_reference.ogg
-      - name: Upload synthesized phrases only
-        if: ${{ always() }}
+      - name: Upload alignment evidence only
+        if: ${{ success() }}
         uses: actions/upload-artifact@v4
         with:
-          name: studio-owner-ep02-${{ matrix.group }}
-          path: studio_out/
-          retention-days: 3
+          name: studio-owner-ep02-alignment-${{ matrix.group }}
+          path: studio_out/alignment.json
+          retention-days: 1
           if-no-files-found: warn
